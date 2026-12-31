@@ -73,7 +73,7 @@ body:has(#talks:target) nav a[href="#talks"] {
 
 .profile {
   display: grid;
-  grid-template-columns: var(--section-label) minmax(0, 36rem);
+  grid-template-columns: var(--section-label) minmax(0, 1fr) clamp(7.5rem, 16vw, 10.25rem);
   align-items: start;
   column-gap: var(--section-gap);
   padding-block: clamp(1.6rem, 3vw, 2.25rem) 1.45rem;
@@ -83,6 +83,30 @@ body:has(#talks:target) nav a[href="#talks"] {
 .position { margin-top: .35rem; color: var(--muted); }
 .intro { max-width: 62ch; margin-top: .7rem; }
 .portrait { grid-area: 1 / 1; display: block; width: min(100%, 9rem); height: auto; background: #e6e5dd; }
+
+.profile-showcase {
+  grid-area: 1 / 3;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  margin-block-start: .15rem;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.profile-showcase img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: .42rem;
+  border: 1px solid var(--line);
+  border-radius: .42rem;
+  background: #192635;
+}
+
+.profile-showcase:hover span { text-decoration: underline; }
 
 .profile-links {
   display: flex;
@@ -207,6 +231,16 @@ body:has(#talks:target) nav a[href="#talks"] {
 @media (max-width: 41rem) {
   .shell { width: calc(100% - 2.75rem); }
   .header-row { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: .6rem .35rem; }
+  .profile { grid-template-columns: var(--section-label) minmax(0, 1fr); }
+  .profile-showcase {
+    grid-area: 2 / 2;
+    grid-template-columns: 4.25rem auto;
+    align-items: center;
+    justify-self: start;
+    gap: .65rem;
+    margin-block-start: .6rem;
+    text-align: left;
+  }
   .highlights, .content-section { display: block; }
   .content-section h3:nth-child(2) { margin-top: .85rem; }
   .selected-papers { margin-top: .9rem; }
@@ -230,6 +264,7 @@ body:has(#talks:target) nav a[href="#talks"] {
   .portrait { grid-area: 1 / 1 / span 2; }
   .intro { grid-column: 1 / -1; margin-top: .5rem; }
   .profile-links { grid-column: 1 / -1; margin-top: .15rem; }
+  .profile-showcase { grid-area: auto / 1 / auto / -1; margin-block-start: .32rem; }
   .selected-papers a, .year-group { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .25rem .5rem; }
   .timeline > div { grid-template-columns: 1fr; }
 }
